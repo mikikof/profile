@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小船 幹生 ｜ プロフィール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --manila:#E7DFC9; --paper:#FBF9F1; --paper-2:#F6F2E6;
+    --ink:#211F19; --ink2:#3C392F; --ink3:#6E6A5C;
+    --rule:#A79E86; --rule-2:#CDC5AC; --labelbg:#EFE9D7;
+    --red:#AF3626; --navy:#26324E;
+    --c1:#2F55A6; --c2:#137F79; --c3:#6C4CA0; --c4:#B0761C; --c5:#B23F6C; --c6:#2F8253;
+    --serif:"Shippori Mincho","Hiragino Mincho ProN",serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+    --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+    --mono:"Inter",var(--gothic);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--gothic); color:var(--ink); font-size:16px; line-height:1.7;
+    background:var(--manila); min-height:100dvh;
+    padding:0 clamp(10px,3.5vw,26px) clamp(24px,6vw,40px);
+    -webkit-font-smoothing:auto;
+  }
+  body::before{content:"";position:fixed;inset:0;background-image:var(--grain);background-size:150px;
+    opacity:.06;pointer-events:none;z-index:0;mix-blend-mode:multiply}
+
+  /* ===== sticky bar ===== */
+  .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px clamp(4px,2vw,10px);margin:0 auto;max-width:760px;
+    background:linear-gradient(180deg, rgba(231,223,201,.96), rgba(231,223,201,.82));
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(167,158,134,.5)}
+  .bar .who{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.6vw,20px);letter-spacing:.06em;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .bar .who small{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.24em;color:var(--ink3);
+    margin-left:8px;text-transform:uppercase}
+  .seg{--segw:70px;flex:0 0 auto;width:max-content;display:flex;flex-wrap:nowrap;gap:4px;background:#DAD1B6;border:1px solid var(--rule);border-radius:11px;padding:4px;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+  .seg button{flex:0 0 var(--segw);appearance:none;border:0;cursor:pointer;
+    font-family:var(--gothic);font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--ink3);
+    width:var(--segw);text-align:center;padding:9px 0;min-height:40px;border-radius:8px;background:transparent;
+    transition:color .28s,background .28s,box-shadow .28s}
+  .seg button.on{color:#fff;background:linear-gradient(160deg,var(--navy),#161f33);
+    box-shadow:0 5px 14px -6px rgba(38,50,78,.7)}
+
+  /* ===== flip stage ===== */
+  .stage{position:relative;z-index:1;max-width:760px;margin:clamp(14px,3vw,22px) auto 0;width:100%}
+  .panel{display:none}
+  .panel.on{display:block;animation:swapin .4s cubic-bezier(.3,0,.2,1) both}
+  @keyframes swapin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ============ RÉSUMÉ (real rirekisho) ============ */
+  .rk{position:relative;background:var(--paper);border:2px solid var(--ink2);border-radius:3px;overflow:hidden;
+    box-shadow:0 18px 44px -22px rgba(33,31,25,.5),0 2px 0 rgba(255,255,255,.5) inset}
+  .rk::before{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:150px;opacity:.05;
+    pointer-events:none;mix-blend-mode:multiply}
+  .rk-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:clamp(12px,3.4vw,18px) clamp(12px,3.8vw,22px) clamp(8px,2vw,12px);
+    border-bottom:2px solid var(--ink2)}
+  .rk-hd h1{font-family:var(--serif);font-weight:800;font-size:clamp(22px,7vw,34px);letter-spacing:.5em;text-indent:.5em}
+  .rk-hd .as-of{font-family:var(--serif);font-weight:500;font-size:clamp(11px,3vw,13px);color:var(--ink3);letter-spacing:.08em}
+
+  /* top block: info grid + photo */
+  .rk-top{display:flex;border-bottom:2px solid var(--ink2)}
+  .rk-info{flex:1;min-width:0;display:grid;grid-template-columns:5.4em 1fr;background:var(--rule);gap:1.4px}
+  .rk-info>div{background:var(--paper);padding:9px clamp(9px,2.6vw,14px);display:flex;flex-direction:column;justify-content:center}
+  .rk-info .lbl{background:var(--labelbg);font-family:var(--serif);font-weight:600;font-size:12.5px;letter-spacing:.18em;
+    color:var(--ink2);align-items:flex-start;justify-content:center}
+  .rk-info .furi{font-family:var(--serif);font-weight:500;font-size:13px;letter-spacing:.22em;color:var(--ink3)}
+  .rk-info .nm{font-family:var(--serif);font-weight:700;font-size:clamp(23px,6.6vw,32px);letter-spacing:.16em;color:var(--ink)}
+  .rk-info .val{font-family:var(--serif);font-weight:500;font-size:clamp(14px,3.8vw,16px);letter-spacing:.04em;color:var(--ink)}
+  .rk-info .val .bt{color:var(--ink3);font-size:.86em;margin-left:.5em}
+  .rk-photo{flex:0 0 clamp(78px,22vw,104px);border-left:2px solid var(--ink2);position:relative;
+    background:linear-gradient(165deg,#FCFAF3,#ECE3CD);display:grid;place-items:center;overflow:hidden}
+  .rk-photo .pic{width:100%;height:100%;object-fit:contain;padding:16px 7px 7px;
+    filter:drop-shadow(0 3px 5px rgba(33,31,25,.15))}
+  .rk-photo .cap{position:absolute;top:5px;left:0;right:0;text-align:center;font-family:var(--mono);font-weight:600;
+    font-size:8.5px;letter-spacing:.22em;color:var(--ink3);z-index:2}
+
+  .rk-mini{display:grid;grid-template-columns:5.4em 1fr;background:var(--rule);gap:1.4px;border-bottom:2px solid var(--ink2)}
+  .rk-mini>div{background:var(--paper);padding:9px clamp(9px,2.6vw,14px);font-family:var(--serif);font-weight:500;
+    font-size:clamp(14px,3.8vw,15.5px);letter-spacing:.05em;display:flex;align-items:center}
+  .rk-mini .lbl{background:var(--labelbg);font-weight:600;font-size:12.5px;letter-spacing:.18em;color:var(--ink2)}
+
+  /* history table */
+  .rk-hist{width:100%;border-collapse:collapse;font-family:var(--serif)}
+  .rk-hist th,.rk-hist td{border:1px solid var(--rule);padding:8px clamp(8px,2.4vw,13px);vertical-align:middle}
+  .rk-hist thead th{background:var(--labelbg);font-weight:700;font-size:12.5px;letter-spacing:.2em;color:var(--ink2);padding:7px}
+  .rk-hist td.item{font-weight:500;font-size:clamp(13.5px,3.7vw,15.5px);letter-spacing:.03em;color:var(--ink);line-height:1.55}
+  .rk-hist .yr{width:6.8em;text-align:center;white-space:nowrap;font-family:var(--serif);font-weight:600;font-size:13px;
+    letter-spacing:.02em;line-height:1.55;color:var(--navy);font-variant-numeric:tabular-nums;vertical-align:middle;
+    padding-left:6px;padding-right:15px}
+  .rk-hist thead .yr{color:var(--ink2);letter-spacing:.2em}
+  .rk-hist td.item .sub{color:var(--ink3);font-size:.86em}
+  .rk-hist td.item .note{display:inline-block;font-family:var(--gothic);font-weight:700;font-size:10.5px;letter-spacing:.02em;
+    color:var(--red);border:1px solid rgba(175,54,38,.4);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px}
+  .rk-hist td.item .now{display:inline-block;font-family:var(--gothic);font-weight:700;font-size:10px;letter-spacing:.08em;
+    color:#fff;background:var(--c2);border-radius:5px;padding:1px 7px;margin-left:8px;vertical-align:1.5px}
+  .rk-hist td.item .when{display:inline-block;font-family:var(--gothic);font-weight:600;font-size:10px;letter-spacing:.03em;
+    color:var(--ink3);background:var(--labelbg);border:1px solid var(--rule);border-radius:5px;padding:1px 7px;margin-left:8px;vertical-align:1.5px}
+  .rk-hist tr.sec td{background:var(--paper-2);text-align:center;font-weight:700;font-size:13.5px;letter-spacing:.9em;
+    text-indent:.9em;color:var(--ink2);padding:6px}
+  .rk-hist tr.end td{text-align:right;font-weight:600;font-size:12.5px;letter-spacing:.3em;color:var(--ink3);
+    font-family:var(--gothic);padding:7px 14px}
+  .rk-foot{padding:11px 14px;text-align:center;font-family:var(--round);font-weight:500;font-size:12.5px;color:var(--ink3)}
+  .rk-foot b{color:var(--navy);font-weight:700}
+
+  /* ============ FAQ ============ */
+  .faqwrap{background:var(--paper);border:1.5px solid var(--rule-2);border-radius:22px;overflow:hidden;
+    box-shadow:0 18px 44px -24px rgba(33,31,25,.42)}
+  .faq-hd{padding:clamp(20px,5.5vw,30px) clamp(16px,5vw,28px) clamp(12px,3vw,16px);
+    background:linear-gradient(180deg,#fff,var(--paper))}
+  .faq-hd .k{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--c3)}
+  .faq-hd h2{font-family:var(--round);font-weight:900;font-size:clamp(24px,7.4vw,34px);letter-spacing:.02em;margin-top:6px;color:var(--ink)}
+  .faq-hd p{font-family:var(--round);font-weight:500;font-size:clamp(13.5px,3.7vw,15px);color:var(--ink3);margin-top:8px}
+  .faq{padding:clamp(10px,3vw,16px) clamp(11px,4vw,22px) clamp(26px,6vw,36px);display:flex;flex-direction:column;gap:12px}
+  .card{--c:var(--c1);border:1.5px solid var(--rule-2);border-radius:17px;background:#fff;overflow:hidden;
+    box-shadow:0 8px 22px -16px rgba(33,31,25,.4)}
+  .card:nth-child(1){--c:var(--c1)}.card:nth-child(2){--c:var(--c2)}.card:nth-child(3){--c:var(--c3)}
+  .card:nth-child(4){--c:var(--c4)}.card:nth-child(5){--c:var(--c5)}.card:nth-child(6){--c:var(--c6)}
+  .q{width:100%;text-align:left;appearance:none;border:0;background:transparent;cursor:pointer;
+    display:flex;align-items:center;gap:13px;padding:15px clamp(13px,4vw,18px);min-height:64px;font-family:var(--round)}
+  .q .emo{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;
+    background:color-mix(in srgb,var(--c) 16%,#fff);border:1px solid color-mix(in srgb,var(--c) 32%,#fff)}
+  .q b{flex:1;min-width:0;font-weight:700;font-size:clamp(15.5px,4.5vw,18px);color:var(--ink);letter-spacing:.01em;line-height:1.4}
+  .q .chev{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--c);font-size:13px;
+    background:color-mix(in srgb,var(--c) 13%,#fff);transition:transform .34s}
+  .card.open .q .chev{transform:rotate(180deg)}
+  .awrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.5,.05,.2,1)}
+  .card.open .awrap{grid-template-rows:1fr}
+  .a{overflow:hidden}
+  .a .in{padding:16px clamp(15px,4.4vw,20px) 20px;border-top:1px solid var(--rule-2)}
+  .a p{font-family:var(--round);font-weight:500;font-size:clamp(15px,4.1vw,16px);color:var(--ink2);line-height:1.92;margin-top:12px}
+  .a p:first-child{margin-top:0}
+  .a .pull{font-family:var(--round);font-weight:700;font-size:clamp(15px,4.2vw,16.5px);color:var(--ink);line-height:1.7;
+    margin:15px 0;padding:13px 16px;border-left:4px solid var(--c);border-radius:0 13px 13px 0;
+    background:color-mix(in srgb,var(--c) 8%,#fff)}
+
+  /* ============ 記事(螢雪時代) ============ */
+  .artwrap{background:var(--paper);border:1.5px solid var(--rule-2);border-radius:22px;overflow:hidden;
+    box-shadow:0 18px 44px -24px rgba(33,31,25,.42)}
+  .art-hd{padding:clamp(20px,5.5vw,30px) clamp(16px,5vw,28px) clamp(12px,3vw,16px);
+    background:linear-gradient(180deg,#fff,var(--paper))}
+  .art-hd .k{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--c5)}
+  .art-hd h2{font-family:var(--round);font-weight:900;font-size:clamp(20px,5.9vw,29px);letter-spacing:.02em;margin-top:6px;color:var(--ink);line-height:1.32}
+  .art-hd p{font-family:var(--round);font-weight:500;font-size:clamp(13.5px,3.7vw,15px);color:var(--ink3);margin-top:8px}
+  .art-hd{display:flex;align-items:flex-start;gap:14px}
+  .art-hd-main{flex:1;min-width:0}
+  .art-hd .mag-msg{font-weight:700;color:var(--c5);margin-top:9px}
+  .mag-badge{flex:0 0 auto;position:relative;margin:3px 2px 0 0}
+  .mag-badge img{width:clamp(76px,19vw,96px);height:auto;display:block;border-radius:4px;border:3px solid #fff;
+    transform:rotate(-6deg);box-shadow:0 9px 22px -7px rgba(33,31,25,.5),0 0 0 1px rgba(33,31,25,.08)}
+  .mag-tag{position:absolute;top:-9px;left:-11px;z-index:2;transform:rotate(-12deg);
+    font-family:var(--round);font-weight:900;font-size:11px;color:#fff;background:var(--c5);
+    padding:3px 9px;border-radius:11px;box-shadow:0 3px 9px -2px rgba(178,63,108,.55);white-space:nowrap}
+  .art-list{padding:clamp(10px,3vw,16px) clamp(11px,4vw,22px) clamp(26px,6vw,36px);display:flex;flex-direction:column;gap:14px}
+  .art{--c:var(--c1);width:100%;text-align:left;appearance:none;padding:0;border:1.5px solid var(--rule-2);border-radius:17px;
+    background:#fff;overflow:hidden;cursor:pointer;display:flex;align-items:stretch;
+    box-shadow:0 8px 22px -16px rgba(33,31,25,.4);transition:transform .2s,box-shadow .2s}
+  .art:nth-child(1){--c:var(--c1)} .art:nth-child(2){--c:var(--c5)}
+  .art:active{transform:scale(.99)}
+  @media(hover:hover){.art:hover{transform:translateY(-2px);box-shadow:0 14px 30px -15px rgba(33,31,25,.5)}}
+  .art-cover{flex:0 0 clamp(94px,26vw,118px);position:relative;background:#EDE7D6;overflow:hidden;border-right:1px solid var(--rule-2)}
+  .art-cover img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+  .art-cover::after{content:"";position:absolute;inset:0;box-shadow:inset -9px 0 15px -11px rgba(0,0,0,.28);pointer-events:none}
+  .art-meta{flex:1;min-width:0;padding:13px clamp(13px,4vw,18px);display:flex;flex-direction:column;justify-content:center;gap:3px}
+  .art-tag{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.12em;color:var(--c);text-transform:uppercase}
+  .art-ttl{font-family:var(--round);font-weight:900;font-size:clamp(17px,4.9vw,20px);color:var(--ink);letter-spacing:.01em;line-height:1.28}
+  .art-sub{font-family:var(--round);font-weight:500;font-size:clamp(12px,3.4vw,13.5px);color:var(--ink3);line-height:1.46;overflow-wrap:anywhere}
+  .art-open{margin-top:5px;font-family:var(--round);font-weight:700;font-size:12.5px;color:var(--c);letter-spacing:.02em}
+
+  /* ---- 全画面リーダー ---- */
+  .reader{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:#1B1A17}
+  .reader.on{display:flex;animation:rdrfade .3s ease both}
+  @keyframes rdrfade{from{opacity:0}to{opacity:1}}
+  .reader-top{flex:0 0 auto;display:flex;align-items:center;gap:10px;
+    padding:11px clamp(12px,4vw,20px);padding-top:max(11px,env(safe-area-inset-top));
+    background:rgba(20,19,16,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.1)}
+  .reader-ttl{flex:1;min-width:0;font-family:var(--round);font-weight:700;font-size:clamp(13.5px,3.9vw,16px);color:#F5F1E6;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+  .reader-pdf{flex:0 0 auto;font-family:var(--round);font-weight:700;font-size:12px;color:#1B1A17;text-decoration:none;
+    background:#E7DFC9;padding:8px 12px;border-radius:9px;letter-spacing:.02em;white-space:nowrap}
+  .reader-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,255,255,.13);color:#fff;font-size:15px;display:grid;place-items:center}
+  .reader-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:clamp(12px,3vw,24px) clamp(8px,3vw,20px) clamp(40px,10vw,64px);
+    display:flex;flex-direction:column;align-items:center;gap:clamp(12px,3vw,20px)}
+  .reader-body img{width:100%;max-width:920px;height:auto;border-radius:6px;background:#fff;display:block;
+    box-shadow:0 14px 38px -14px rgba(0,0,0,.72)}
+
+  footer{position:relative;z-index:1;max-width:760px;margin:clamp(18px,4vw,26px) auto 0;text-align:center;
+    font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.06em;color:var(--ink3)}
+
+  /* ============ 勉強法ツール(v2) ============ */
+  .toolwrap{background:var(--paper);border:1.5px solid var(--rule-2);border-radius:22px;overflow:hidden;
+    box-shadow:0 18px 44px -24px rgba(33,31,25,.42)}
+  .tool-hd{padding:clamp(20px,5.5vw,30px) clamp(16px,5vw,28px) clamp(12px,3vw,16px);
+    background:linear-gradient(180deg,#fff,var(--paper))}
+  .tool-hd .k{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--c2)}
+  .tool-hd h2{font-family:var(--round);font-weight:900;font-size:clamp(20px,5.9vw,29px);letter-spacing:.02em;margin-top:6px;color:var(--ink);line-height:1.32}
+  .tool-hd p{font-family:var(--round);font-weight:500;font-size:clamp(13.5px,3.7vw,15px);color:var(--ink3);margin-top:8px}
+  .tool-list{padding:clamp(10px,3vw,16px) clamp(11px,4vw,22px) clamp(6px,2vw,10px);display:flex;flex-direction:column;gap:14px}
+  .tool{--c:var(--c3);display:flex;gap:14px;align-items:flex-start;text-decoration:none;
+    padding:15px clamp(13px,4vw,18px);border:1.5px solid var(--rule-2);border-radius:17px;background:#fff;
+    box-shadow:0 8px 22px -16px rgba(33,31,25,.4);transition:transform .2s,box-shadow .2s}
+  .tool:nth-child(1){--c:var(--c3)} .tool:nth-child(2){--c:var(--c1)} .tool:nth-child(3){--c:var(--c4)}
+  .tool:active{transform:scale(.99)}
+  @media(hover:hover){.tool:hover{transform:translateY(-2px);box-shadow:0 14px 30px -15px rgba(33,31,25,.5)}}
+  .tool-ic{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;
+    background:color-mix(in srgb,var(--c) 15%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+  .tool-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .tool-ttl{font-family:var(--round);font-weight:900;font-size:clamp(16px,4.6vw,19px);color:var(--ink);letter-spacing:.01em;line-height:1.3}
+  .tool-desc{font-family:var(--round);font-weight:500;font-size:clamp(12.5px,3.5vw,14px);color:var(--ink2);line-height:1.62}
+  .tool-go{margin-top:4px;font-family:var(--round);font-weight:700;font-size:12.5px;color:var(--c);letter-spacing:.02em}
+  .tool-note{padding:2px clamp(16px,5vw,28px) clamp(22px,5vw,30px);font-family:var(--round);font-weight:500;font-size:12px;color:var(--ink3)}
+
+  @media (max-width:430px){
+    .bar{padding:10px 6px}
+    .bar .who{font-size:18px}
+    .bar .who small{display:none}
+    .seg{--segw:56px}
+    .seg button{font-size:13px;min-height:38px}
+  }
+  @media (min-width:560px){
+    .rk-info{grid-template-columns:6.4em 1fr}
+    .rk-mini{grid-template-columns:6.4em 1fr}
+  }
+  /* --- overflow safety (mobile) --- */
+  html,body{overflow-x:hidden;max-width:100%}
+  .stage{width:100%}
+  .rk,.faqwrap,.faq,.card,.panel,.sheet{max-width:100%}
+  .rk-hist{table-layout:fixed}
+  .rk-hist td.item{overflow-wrap:anywhere;word-break:normal}
+  .q b{overflow-wrap:anywhere}
+  @media (prefers-reduced-motion:reduce){
+    .sheet{transition:none}.panel.on{animation:none}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bar">
+    <div class="who">小船 幹生<small>Profile</small></div>
+    <div class="seg" id="seg">
+      <button class="on" data-face="resume">基本情報</button>
+      <button data-face="faq">FAQ</button>
+      <button data-face="articles">記事</button>
+      <button data-face="tools">勉強法</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="sheet" id="sheet">
+
+      <!-- ============ RÉSUMÉ ============ -->
+      <section class="panel on" data-face="resume">
+        <div class="rk">
+          <div class="rk-hd"><h1 style="letter-spacing:.1em;text-indent:0;font-size:clamp(19px,5.2vw,27px)">基本プロフィール</h1><span class="as-of">2026年 現在</span></div>
+
+          <div class="rk-top">
+            <div class="rk-info">
+              <div class="lbl">ふりがな</div><div class="furi">こふね　みきお</div>
+              <div class="lbl">氏　名</div><div class="nm">小船　幹生</div>
+              <div class="lbl">出　身</div><div class="val">東京都</div>
+            </div>
+            <div class="rk-photo">
+              <span class="cap">PHOTO</span>
+              <img class="pic" src="assets/mikio.png" alt="小船 幹生（イラスト）">
+            </div>
+          </div>
+
+          <div class="rk-mini">
+            <div class="lbl">専　門</div><div>統計科学、知能情報学、素粒子・宇宙物理</div>
+            <div class="lbl">得意教科</div><div>数学、物理、英語</div>
+            <div class="lbl">趣味・特技</div><div>メガネ集め、バイク</div>
+            <div class="lbl">座右の銘</div><div>“The fewer your musts, the bigger your wants.”</div>
+          </div>
+
+          <table class="rk-hist">
+            <thead><tr><th>学歴・職歴</th></tr></thead>
+            <tbody>
+              <tr class="sec"><td>学歴</td></tr>
+              <tr><td class="item">麻布中学校 → 灘高等学校</td></tr>
+              <tr><td class="item">京都大学 理学部 物理学科</td></tr>
+              <tr><td class="item">京都大学 大学院 理学研究科 <span class="sub">物理学・宇宙物理学専攻</span><span class="note">博士課程 満期退学</span></td></tr>
+              <tr><td class="item">東京大学 理科Ⅲ類 → 医学部 医学科<span class="note">3年余りで退学</span></td></tr>
+              <tr class="sec"><td>職歴</td></tr>
+              <tr><td class="item">駿河台予備校　<span class="sub">数学講師</span><span class="when">大学院 修士〜博士課程のとき</span></td></tr>
+              <tr><td class="item">東京リーガルマインド（LEC）　<span class="sub">証券アナリスト・アクチュアリー講師</span><span class="now">現在</span></td></tr>
+              <tr><td class="item">青山学院大学 理学部 先端技術研究開発センター　<span class="sub">研究員</span><span class="now">現在</span></td></tr>
+              <tr><td class="item">AXA（アクサ・ホールディングス・ジャパン）　<span class="sub">プロジェクト研究員</span><span class="now">現在</span></td></tr>
+              <tr><td class="item">東進ハイスクール　<span class="sub">情報・数学講師</span><span class="now">現在</span></td></tr>
+              <tr><td class="item">帝国データバンク AI・DX推進部　<span class="sub">外部研究員</span><span class="now">現在</span></td></tr>
+              <tr><td class="item">平成国際大学 情報デザイン学部　<span class="sub">教員</span><span class="now">現在</span></td></tr>
+              <tr class="end"><td>以上</td></tr>
+            </tbody>
+          </table>
+
+          <div class="rk-foot">右上の <b>FAQ</b> で、もっとくわしい話へ。</div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="panel" data-face="faq">
+        <div class="faqwrap">
+          <div class="faq-hd">
+            <div class="k">Q &amp; A</div>
+            <h2>よく聞かれる質問</h2>
+            <p>質問をタップすると、答えがひらきます。</p>
+          </div>
+          <div class="faq" id="faq">
+
+            <div class="card">
+              <button class="q"><span class="emo">♟️</span><b>勉強にいつ目覚めた？</b><span class="chev">▼</span></button>
+              <div class="awrap"><div class="a"><div class="in">
+                <p>3歳から将棋をはじめ、高校1年生まで奨励会でプロを目指していました。挫折したあと、その熱量がまるごと勉強に向かった、という感じです。</p>
+                <p>現役のころは、素粒子物理学の先人たち（湯川秀樹、朝永振一郎 など）に強烈に憧れていて、それで京都大学を選びました。</p>
+              </div></div></div>
+            </div>
+
+            <div class="card">
+              <button class="q"><span class="emo">🔬</span><b>京大からなぜ東大に？　どうしてやめたの？</b><span class="chev">▼</span></button>
+              <div class="awrap"><div class="a"><div class="in">
+                <p>京都大学の博士課程に在籍していたころ、CERN（欧州原子核研究機構）へ研修留学する機会がありました。そこで素粒子物理の研究に触れると同時に、数理モデルや機械学習が、複雑な現象を理解し、予測し、制御するための非常に強力な道具になり得ることを実感しました。</p>
+                <p>一方で帰国後、素粒子物理の研究者として生きていく道は非常に狭く、進路としても限られていると感じるようになりました。それよりも、CERNで得た数理的な知見や機械学習の方法論を、より社会的な課題に近い領域、とくに医療や生命科学に応用してみたいという思いが強くなりました。</p>
+                <div class="pull">そのため、医学を学ぶために東京大学理科三類を受験し、合格しました。</div>
+                <p>入学後は3年余り医学を学びましたが、大学病院の現場を知るなかで、医師として臨床の最前線に立つことだけが、自分にとって最も大きな貢献の形なのか、という疑問を持つようになりました。</p>
+                <p>医療には、個々の診療行為だけでは解決しきれない構造的な課題が多く存在します。たとえば、医師不足や地域医療の偏在、大学病院の経営・資金調達の問題、さらには医療政策や職能団体を含む意思決定構造などです。こうした課題は、現場の努力だけではなく、データ、制度設計、リスク評価、資金配分の仕組みを含めて捉え直す必要があると感じました。</p>
+                <p>また、医療や生命科学の内側にも、数理・機械学習の手法によって切り拓ける課題が多くあります。天然変性タンパク質が立体構造を形成し機能を獲得していく過程の解析、あるいはゲノム情報を用いた疾患リスクや個人差の理解などです。これらは、大規模データ、確率モデル、機械学習、構造解析を組み合わせることで初めて見えてくる領域だと考えています。</p>
+                <p>そのなかで、自分の強みは、一人ひとりの患者を診ることだけではなく、医療システムや生命現象を、数理モデルやデータ解析によって一歩離れた位置から捉え直すことにあるのではないか——そう考えるようになりました。まずは金融・保険の領域で、リスク評価・資金配分・希少事象の予測に関する数理モデルや機械学習の応用可能性を試したいと考え、東大を退学しました。</p>
+              </div></div></div>
+            </div>
+
+            <div class="card">
+              <button class="q"><span class="emo">📈</span><b>どうして今は Finance・Insurance の研究を？</b><span class="chev">▼</span></button>
+              <div class="awrap"><div class="a"><div class="in">
+                <p>いま金融・保険分野を研究しているのは、この領域が、数理モデルや機械学習の方法論を鍛えるうえで非常に優れた実証フィールドだからです。</p>
+                <p>特に関心を持っているのは、信用リスク、価格決定、ポートフォリオマネジメントといった領域です。いずれも、限られた情報のもとで将来のリスクを推定し、不確実性を価格に反映させ、資金をどこにどう配分するかを考える問題です。倒産や事故のような希少事象、データの不均衡、観測されにくいリスク、意思決定の非対称性など、数理モデルや機械学習の力が問われる課題が多くあります。</p>
+                <div class="pull">この構造は、医療にも深く通じています。</div>
+                <p>医療でも、疾患リスクの予測、治療方針の選択、病院経営、地域医療への資源配分、大学病院への融資や資金調達など、限られたデータと不確実性のもとで意思決定を行う場面が数多くあります。つまり、金融・保険で扱っている問題は、将来的に医療分野へ応用し得る数理的課題の先行モデルでもあります。</p>
+                <p>金融・保険の世界では、リスクが価格に反映され、資金の流れが明確に現れます。お金がどこに集まり、どこに流れ、どんなリスクが評価され、どんな対象が資金調達から取り残されるのか。その現場を見ることは、将来的に大学病院や地域医療の経営・融資問題を考えるうえでも重要だと考えています。</p>
+                <p>まとめると、私が金融・保険を研究しているのは、医療現場の構造的な課題や生命科学上の未解決問題に対して、数理モデルと機械学習を用いて一歩離れた位置から貢献する地力をつけるためです。いまは信用リスク・価格決定・ポートフォリオマネジメントの研究を通じて、将来的に医療分野へ輸入できる方法論を磨いています。</p>
+              </div></div></div>
+            </div>
+
+            <div class="card">
+              <button class="q"><span class="emo">🏫</span><b>どうして栄東に来たの？</b><span class="chev">▼</span></button>
+              <div class="awrap"><div class="a"><div class="in">
+                <p>きっかけは、系列校である平成国際大学でのご縁です。今年度から、久保田先生の代わりとして、2年1組・2年2組の「情報Ⅰ」を担当することになりました。</p>
+                <p>もともと数学や統計、機械学習を専門にしてきたこともあり、情報教育には強い関心を持っています。情報Ⅰは、単にプログラミングを学ぶ科目ではなく、データを読み取り、論理的に考え、社会の仕組みを理解するための土台になる科目です。</p>
+                <p>栄東の皆さんがこれからの時代を生きるうえで必要になる情報リテラシーや数理的な考え方を身につける、その一端を担えればと思って担当しています。</p>
+              </div></div></div>
+            </div>
+
+            <div class="card">
+              <button class="q"><span class="emo">⏰</span><b>いつから受験モードになった？</b><span class="chev">▼</span></button>
+              <div class="awrap"><div class="a"><div class="in">
+                <p>正直に言うと、中学3年まではそれほど本気で勉強していたわけではありません。麻布中学の自由な雰囲気に甘えていたこともあり、実際には好きだった数学と理科しかやっていませんでした。</p>
+                <p>転機になったのは、中学の終わりごろです。親の転勤もあって灘へ転校したのですが、そこで初めて「絶対的な差」を突きつけられました。授業の進度があまりに速く、最初は何を言っているのかまったく分からない。自分だけ飛び級してしまったのかと思うほどで、かなり絶望的な壁でした。</p>
+                <p>とはいえ高1までは好きだった将棋も続けていましたし、「本気を出せば何とかなるだろう」という漠然とした楽観もありました。ところが現実にはまったく追いつかない。少し頑張ったくらいでは差が縮まるどころか、むしろ引き離される。周囲も全員、全速力で走っているわけです。</p>
+                <p>それに本当の意味で気づいたのが高1の終わりごろ。高2の夏前くらいから、残されている時間・自分の実力・必要な学習量をかなり冷静に計算するようになり、「普通にやっていたら間に合わない」とはっきり自覚しました。</p>
+                <div class="pull">当時の人生の大きな部分を占めていた将棋も、将来のビジョンを考えて手放しました。</div>
+                <p>好きだから続ける、ではなく、いまの自分にとって何を残し、何を捨てるべきかを徹底的に考えました。そこから本格的に受験モードに入りました。</p>
+              </div></div></div>
+            </div>
+
+            <div class="card">
+              <button class="q"><span class="emo">📚</span><b>1日の勉強量はどれくらい？</b><span class="chev">▼</span></button>
+              <div class="awrap"><div class="a"><div class="in">
+                <p>平日は、学校外でだいたい5〜7時間ほど。毎朝4時には必ず起きて、そこは1日も崩しませんでした。通学が往復で3時間弱あったので、その時間も暗記・復習・その日の予習に、できる限りすべて充てていました。</p>
+                <p>休日はほぼ丸一日、最低でも14時間は勉強することを目安にしていました。「いまの自分に何が足りないか」「どこに時間を投下すべきか」「何を捨てるべきか」を事前に考えておき、机に向かう時間はひたすらこなす。時間によって頭の使い方を変えて、勉強全体を最適化していました。</p>
+                <div class="pull">強く意識していたのは、モチベーションややる気に頼らないこと。判断や迷いを減らして、勉強を機械的な習慣にしていきました。</div>
+                <p>最終的には「勉強の疲れを勉強で癒す」感覚になっていました。暗記で頭が疲れたら数学で論理を追う。数学で疲れたら英語や国語で文章のロジックを追う。科目を変えて、脳の使い方を切り替えるわけです。危ないことを言っているようですが、そうなるとむしろ心地よく感じます。</p>
+                <p>一言でいえば、平日は学校外で5〜7時間、休日は15時間以上。量はあって当然で、これを否定する人は信用していません。ただし本質は、かけた時間そのものよりも、限られたリソースをどう配分し、何を捨て、何に集中するかを徹底的に考えたことだったと思います。</p>
+              </div></div></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 記事(螢雪時代) ============ -->
+      <section class="panel" data-face="articles">
+        <div class="artwrap">
+          <div class="art-hd">
+            <div class="art-hd-main">
+              <div class="k">Featured</div>
+              <h2>本日に関連する螢雪時代の記事</h2>
+              <p>カードをタップすると、誌面がひらきます。</p>
+              <p class="mag-msg">「今も書いてるので、みかけたらぜひ。」</p>
+            </div>
+            <div class="mag-badge" aria-hidden="true">
+              <img src="assets/keisetsu_cover.jpg" alt="螢雪時代 2026年7・8月合併号（連載中）">
+              <span class="mag-tag">連載中！</span>
+            </div>
+          </div>
+          <div class="art-list">
+            <button class="art" data-article="a2024">
+              <span class="art-cover"><img src="assets/keisetsu_2024_p-1.jpg" alt=""></span>
+              <span class="art-meta">
+                <span class="art-tag">螢雪時代 2023</span>
+                <span class="art-ttl">難関大合格への学び方</span>
+                <span class="art-sub">ここが違う！　習慣化の魔力・3つの学習戦略</span>
+                <span class="art-open">誌面をひらく →</span>
+              </span>
+            </button>
+            <button class="art" data-article="a2025">
+              <span class="art-cover"><img src="assets/keisetsu_2025_p-1.jpg" alt=""></span>
+              <span class="art-meta">
+                <span class="art-tag">螢雪時代 2025 ・ 連載第1回</span>
+                <span class="art-ttl">AI時代の歩き方</span>
+                <span class="art-sub">天才研究者たちが集うCERNでの衝撃的な経験</span>
+                <span class="art-open">誌面をひらく →</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 勉強法ツール ============ -->
+      <section class="panel" data-face="tools">
+        <div class="toolwrap">
+          <div class="tool-hd">
+            <div class="k">Study Tools</div>
+            <h2>触って試せる勉強法サイト</h2>
+            <p>今日お話しした勉強法を、実際に動かして確かめられます。</p>
+          </div>
+          <div class="tool-list">
+            <a class="tool" href="https://mikikof.github.io/directory-note/" target="_blank" rel="noopener">
+              <span class="tool-ic">🗂️</span>
+              <span class="tool-meta">
+                <span class="tool-ttl">ディレクトリ構造ノート</span>
+                <span class="tool-desc">知識を「フォルダ構造」で整理して、頭の中に地図をつくる。難しい問題を型に分けて、例題つきでたしかめられます。</span>
+                <span class="tool-go">ひらく ↗</span>
+              </span>
+            </a>
+            <a class="tool" href="https://mikikof.github.io/transaction-study/" target="_blank" rel="noopener">
+              <span class="tool-ic">⛓️</span>
+              <span class="tool-meta">
+                <span class="tool-ttl">トランザクション学習法</span>
+                <span class="tool-desc">勉強を「途中で止めない一連の流れ」にして、習慣で回す。1日・1週間の組み立てを、その場で試せます。</span>
+                <span class="tool-go">ひらく ↗</span>
+              </span>
+            </a>
+            <a class="tool" href="https://mikikof.github.io/mimi/" target="_blank" rel="noopener">
+              <span class="tool-ic">🎧</span>
+              <span class="tool-meta">
+                <span class="tool-ttl">耳で聴け！</span>
+                <span class="tool-desc">覚えたい内容を自分の声で録音して、倍速で聴きまくる。あえて“ノイズ”を混ぜると、記憶のフックになります。</span>
+                <span class="tool-go">ひらく ↗</span>
+              </span>
+            </a>
+          </div>
+          <p class="tool-note">スマホのブラウザで開きます（通信環境のよいところでどうぞ）。</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>栄東高校 ・ 特別講演のプロフィール ／ 小船 幹生</footer>
+
+  <!-- ============ 記事リーダー(全画面) ============ -->
+  <div class="reader" id="reader" aria-hidden="true">
+    <div class="reader-top">
+      <div class="reader-ttl" id="readerTtl"></div>
+      <a class="reader-pdf" id="readerPdf" href="#" target="_blank" rel="noopener">PDFで開く ↗</a>
+      <button class="reader-x" id="readerX" aria-label="閉じる">✕</button>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+  </div>
+
+<script>
+  const sheet = document.getElementById('sheet');
+  const seg = document.getElementById('seg');
+  const panels = document.querySelectorAll('.panel');
+  const btns = seg.querySelectorAll('button');
+  let cur = 'resume';
+
+  function apply(face){
+    panels.forEach(p => p.classList.toggle('on', p.dataset.face === face));
+    btns.forEach(b => b.classList.toggle('on', b.dataset.face === face));
+    cur = face;
+  }
+  function show(face){
+    if(face === cur) return;
+    apply(face);
+    try{ window.scrollTo({top:0, behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
+  }
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.face)));
+
+  document.querySelectorAll('#faq .card').forEach(card => {
+    card.querySelector('.q').addEventListener('click', () => card.classList.toggle('open'));
+  });
+
+  // ---- 記事リーダー(螢雪時代) ----
+  const ART = {
+    a2024:{ title:'難関大合格への学び方 ｜ 螢雪時代 2023', pdf:'assets/keisetsu_2024.pdf',
+      pages:['assets/keisetsu_2024_p-1.jpg','assets/keisetsu_2024_p-2.jpg'] },
+    a2025:{ title:'AI時代の歩き方 ｜ 螢雪時代 2025・第1回', pdf:'assets/keisetsu_2025.pdf',
+      pages:['assets/keisetsu_2025_p-1.jpg','assets/keisetsu_2025_p-2.jpg'] }
+  };
+  const reader = document.getElementById('reader');
+  const readerBody = document.getElementById('readerBody');
+  const readerTtl = document.getElementById('readerTtl');
+  const readerPdf = document.getElementById('readerPdf');
+  function openReader(key){
+    const a = ART[key]; if(!a) return;
+    readerTtl.textContent = a.title;
+    readerPdf.href = a.pdf;
+    readerBody.innerHTML = '';
+    a.pages.forEach(src => { const im = document.createElement('img'); im.src = src; im.alt = ''; readerBody.appendChild(im); });
+    reader.classList.add('on'); reader.setAttribute('aria-hidden','false');
+    readerBody.scrollTop = 0; document.body.style.overflow = 'hidden';
+  }
+  function closeReader(){
+    reader.classList.remove('on'); reader.setAttribute('aria-hidden','true'); document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.art').forEach(a => a.addEventListener('click', () => openReader(a.dataset.article)));
+  document.getElementById('readerX').addEventListener('click', closeReader);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && reader.classList.contains('on')) closeReader(); });
+
+  // deep-link / preview
+  const params = new URLSearchParams(location.search);
+  if(params.has('faq') || location.hash === '#faq') apply('faq');
+  if(params.has('articles') || location.hash === '#articles') apply('articles');
+  if(params.has('tools') || location.hash === '#tools') apply('tools');
+  if(params.has('open')) document.querySelectorAll('#faq .card').forEach(c => c.classList.add('open'));
+  const rd = params.get('read'); if(rd && ART[rd]) setTimeout(() => openReader(rd), 80);
+</script>
+</body>
+</html>
